@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A privacy-first password strength checker. Evaluate password length, character variety, and common patterns locally in your browser.">
+  <meta name="theme-color" content="#081426">
+  <title>Password Strength Checker | Fares Ghanem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Password Strength Checker home">
+      <span class="brand-mark">F<span>.</span></span>
+      <span>Password<span class="brand-muted">Lab</span><small>SECURITY TOOLKIT</small></span>
+    </a>
+    <span class="privacy-pill"><i></i> 100% Client-side</span>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <div class="eyebrow"><span></span> PERSONAL CYBERSECURITY TOOL</div>
+      <h1>Build stronger<br><span>passwords.</span></h1>
+      <p class="intro-copy">Check password strength, understand what makes it vulnerable, and create a stronger alternative — right here in your browser.</p>
+      <div class="intro-points">
+        <div><b>01</b><span>Instant strength analysis</span></div>
+        <div><b>02</b><span>Actionable security feedback</span></div>
+        <div><b>03</b><span>Private by design</span></div>
+      </div>
+    </section>
+
+    <section class="checker-card" aria-labelledby="checker-title">
+      <div class="card-heading">
+        <div><span class="section-kicker">PASSWORD ANALYZER</span><h2 id="checker-title">Test your password</h2></div>
+        <div class="shield-icon" aria-hidden="true">⌑</div>
+      </div>
+
+      <label class="field-label" for="password">Enter a password</label>
+      <div class="password-field">
+        <input id="password" type="password" autocomplete="new-password" spellcheck="false" placeholder="Type your password..." aria-describedby="privacy-note">
+        <button id="toggle-visibility" class="icon-button" type="button" aria-label="Show password" title="Show password">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <p class="privacy-note" id="privacy-note"><span>▣</span> Your password is analyzed locally and is never sent or stored.</p>
+
+      <div class="strength-row">
+        <span class="field-label">Strength assessment</span>
+        <strong id="strength-label" class="strength-label">Not tested</strong>
+      </div>
+      <div class="meter" role="progressbar" aria-label="Password strength" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="strength-meter">
+        <span id="meter-fill"></span>
+      </div>
+      <div class="score-line"><span id="score-text">Enter a password to begin</span><span id="score-value">0 / 100</span></div>
+
+      <div class="checks-heading"><span class="field-label">Security checklist</span><span class="checks-count" id="checks-count">0 / 6</span></div>
+      <ul class="check-list" id="check-list">
+        <li data-check="length"><span class="check-icon">○</span> At least 12 characters</li>
+        <li data-check="long"><span class="check-icon">○</span> 16 characters or more</li>
+        <li data-check="lower"><span class="check-icon">○</span> Lowercase letters (a–z)</li>
+        <li data-check="upper"><span class="check-icon">○</span> Uppercase letters (A–Z)</li>
+        <li data-check="number"><span class="check-icon">○</span> Numbers (0–9)</li>
+        <li data-check="symbol"><span class="check-icon">○</span> Symbols (!@#$...)</li>
+      </ul>
+
+      <div class="feedback" id="feedback" aria-live="polite">
+        <span class="feedback-icon">✦</span><p>Use a long, unique passphrase. Avoid personal details and passwords you have used before.</p>
+      </div>
+
+      <div class="actions">
+        <button class="primary-button" id="generate-button" type="button"><span>✧</span> Generate a strong password</button>
+        <button class="secondary-button" id="copy-button" type="button" disabled>Copy password</button>
+      </div>
+      <p class="disclaimer">This tool provides an educational estimate, not a guarantee. It does not check passwords against breached-password databases.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Designed & developed by <strong>Fares M. K. Ghanem</strong></span>
+    <span>HTML <i>·</i> CSS <i>·</i> JavaScript</span>
+  </footer>
+</body>
+</html>
