@@ -2,7 +2,7 @@
 
 A responsive, privacy-first password strength checker built with **HTML, CSS, and vanilla JavaScript**.
 
-**Live demo:** https://fares-password-checker.netlify.app
+**Live demo:** https://fares-ghanem059.github.io/password-strength-checker-/
 
 ## Features
 
