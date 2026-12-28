@@ -22,13 +22,27 @@
     symbol: value => /[^A-Za-z0-9]/.test(value)
   };
 
-  function hasCommonPattern(value) {
-    const normalized = value.toLowerCase();
-    const common = ["password", "qwerty", "letmein", "admin", "welcome", "iloveyou"];
-    if (common.some(word => normalized.includes(word))) return true;
-    if (/(.)\1{2,}/.test(value)) return true;
-    if (/^(1234|abcd|qwer|asdf)/i.test(value)) return true;
+  // Undo common character swaps, so "P@ssw0rd" is read as "password".
+  const swaps = { "@": "a", "4": "a", "0": "o", "3": "e", "1": "i", "!": "i", "5": "s", "$": "s" };
+  const sequences = ["0123456789", "9876543210", "abcdefghijklmnopqrstuvwxyz", "qwertyuiop", "asdfghjkl", "zxcvbnm"];
+
+  function hasSequence(value) {
+    for (let i = 0; i + 4 <= value.length; i++) {
+      const part = value.slice(i, i + 4);
+      if (sequences.some(sequence => sequence.includes(part))) return true;
+    }
     return false;
+  }
+
+  function hasCommonPattern(value) {
+    const lower = value.toLowerCase();
+    const normalized = lower.replace(/[@4031!5$]/g, char => swaps[char]);
+    const common = ["password", "qwerty", "letmein", "admin", "welcome", "iloveyou"];
+    if (common.some(word => lower.includes(word) || normalized.includes(word))) return true;
+    if (/(.)\1{2,}/.test(value)) return true; // aaa
+    if (/(.{4,}).*\1/.test(lower)) return true; // the same part twice
+    if (/(19|20)\d{2}/.test(value)) return true; // years
+    return hasSequence(lower);
   }
 
   function calculateStrength(value) {
@@ -45,6 +59,7 @@
     if (value.length >= 20) score += 8;
     if (commonPattern) score -= 25;
     if (value.length < 8) score = Math.min(score, 25);
+    if (commonPattern && value.length < 16) score = Math.min(score, 30);
     score = Math.max(0, Math.min(100, Math.round(score)));
 
     let label, level, tips;
@@ -126,7 +141,11 @@
   }
 
   generateButton.addEventListener("click", () => {
-    passwordInput.value = generatePassword();
+    let password;
+    do {
+      password = generatePassword();
+    } while (hasCommonPattern(password)); // skip rare unlucky results
+    passwordInput.value = password;
     passwordInput.type = "text";
     toggleButton.setAttribute("aria-label", "Hide password");
     toggleButton.title = "Hide password";

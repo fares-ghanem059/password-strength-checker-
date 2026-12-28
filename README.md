@@ -2,11 +2,13 @@
 
 A responsive, privacy-first password strength checker built with **HTML, CSS, and vanilla JavaScript**.
 
+**Live demo:** https://fares-password-checker.netlify.app
+
 ## Features
 
 - Live password strength estimate and visual meter.
 - Checklist for length, uppercase/lowercase letters, numbers, and symbols.
-- Basic detection of common words, repeated characters, and predictable sequences.
+- Basic detection of common words (including swaps such as `P@ssw0rd`), years, repeated parts, and predictable sequences.
 - Strong password generator powered by the browser's Web Crypto API.
 - Show/hide and copy controls.
 - Responsive interface for desktop and mobile.
